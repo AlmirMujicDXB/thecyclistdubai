@@ -32,7 +32,7 @@ document.getElementById('app').innerHTML=`
     <div class="hmain">
       <div class="tags"><span class="tag l"><span class="tl">⛑️💡 ${esc(SITE.rideRule||'Lights & helmet mandatory')}</span><span class="ts">⛑️💡 Mandatory</span></span><span class="tag">${CFG.mtb?'🚵':'🚴'} ${esc(RIDE.type||'Road')}</span></div>
       <h1>${esc(RIDE.name)} · <span id="hTime">--</span> · ${esc(RIDE.place||'')}</h1>
-      <div class="hsub"><span>📍 ${esc(RIDE.route||('Start '+START))}</span><span>🔁 Every ${esc(DAYN[RIDE.weekly]||'week')}</span><span id="hNext"></span></div>
+      <div class="hsub"><span>📍 ${esc(RIDE.route||('Start '+START))}</span><span>${RIDE.date?'📅 One-time ride':'🔁 Every '+esc(DAYN[RIDE.weekly]||'week')}</span><span id="hNext"></span></div>
     </div>
   </div>
   <div class="stats">
@@ -133,7 +133,8 @@ const DOWI={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[RIDE.weekly||'Tue'];
 function nextRides(n){const out=[],now=dubaiNow();let d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),RH,RM));
   for(let k=0;k<120&&out.length<n;k++){if(d.getUTCDay()===DOWI&&d>now&&(!RIDE.until||ymd(d)<=RIDE.until)){const ch=RIDE.changes&&RIDE.changes[ymd(d)];if(!(ch&&ch.cancelled))out.push(ymd(d))}d=new Date(d.getTime()+864e5)}
   return out}
-const DATES=nextRides(4);if(!DATES.length)DATES.push(ymd(dubaiNow()));
+const DATES=RIDE.date?[RIDE.date]:nextRides(4);  // one-time ride (date:) = that date only
+if(!DATES.length)DATES.push(ymd(dubaiNow()));
 const timeFor=d=>(RIDE.changes&&RIDE.changes[d]&&RIDE.changes[d].time)||RIDE.time||'06:30';
 const ST={date:DATES[0],start:timeFor(DATES[0]),leg:'out',mode:'speed',wx:null,layer:'cycle'};
 /* Scheduled occurrence for the sign-up list. The planner clock (ST.start) can move; the list does not. Asia/Dubai wall time. */
