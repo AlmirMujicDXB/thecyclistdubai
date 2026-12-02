@@ -120,20 +120,6 @@ window.SITE = {
 
   rides: [
     {
-      name: 'Mushrif MTB Ride',
-      date: '2026-12-02',          // ONE-TIME ride (owner asked): Wed 2 Dec 2026, disappears after the start
-      time: '06:45',
-      type: 'MTB / Gravel',
-      place: 'Mushrif MTB Track',
-      start: 'Entrance to MTB Park',
-      track: 'mushrif',
-      pace: '20 km/h avg',
-      join: 'https://chat.whatsapp.com/HJNHNBjf88KEudF1uojZIo?mode=gi_t',
-      location: 'https://www.google.com/maps/search/?api=1&query=Mushrif+National+Park+Mountain+Bike+Trail+Dubai',
-      page: 'mushrif-ride.html',   // ride page (the card's Details button)
-      theme: 'orange',             // orange ride card + share image
-    },
-    {
       name: 'Purple Ride',
       preset: 'mosque',   // track shape for the share image (route-presets.js)
       weekly: 'Thu',               // every Thursday
