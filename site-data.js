@@ -118,46 +118,6 @@ window.SITE = {
     ],
   },
 
-  rides: [
-    {
-      name: 'Purple Ride',
-      preset: 'mosque',   // track shape for the share image (route-presets.js)
-      weekly: 'Thu',               // every Thursday
-      time: '06:45',
-      type: 'Road',
-      distance: '58.5 km',         // from the owner's GPX (purple-ride.gpx): 29.25 km each way, 145 m climbing
-      route: 'BOTS → Mosque & back',     // mosque by Bab Al Shams
-      page: 'purple-ride.html',
-      stopMin: 15,                 // 15-minute break at the Mosque turnaround (in the ride page schedule)
-      strava: 'https://www.strava.com/clubs/1886885/group_events/3560231387685719248/occurrences/FQIWoLOg07HlvehiHBTUHxQWFDQUDBQ8FAAAHBaA4YHbwmgAAA==',  // Join ride on the ride page    // ride page: map, wind, forecast, planner, GPX download (the card links to it)
-      place: 'Al Qudra',
-      start: 'BOTS',
-      track: 'alqudra',
-      pace: '32 km/h avg',
-      join: 'https://chat.whatsapp.com/HJNHNBjf88KEudF1uojZIo?mode=gi_t',
-      location: 'https://maps.app.goo.gl/ntyxGBSEaKip7akR8',
-      theme: 'purple',             // purple ride card + share image
-    },
-    {
-      name: 'TCD Ride',
-      preset: 'zads',   // track shape for the share image (route-presets.js)
-      weekly: 'Tue',               // every Tuesday, for four months
-      until: '2027-03-23',         // last ride: Tue 23 Mar 2027
-      time: '06:45',
-      type: 'Road',
-      distance: '38.1 km',         // owner's GPX tcd-ride.gpx: BOTS → ZADS & back, turnaround km 18.9, 118 m climbing
-      route: 'BOTS → ZADS & back',
-      place: 'Al Qudra',
-      start: 'BOTS',
-      track: 'alqudra',
-      pace: '30 km/h avg',
-      join: 'https://chat.whatsapp.com/HJNHNBjf88KEudF1uojZIo?mode=gi_t',
-      location: 'https://maps.app.goo.gl/ntyxGBSEaKip7akR8',
-      strava: 'https://www.strava.com/clubs/1886885/group_events/3560241772478523600/occurrences/FQIWoKO3se7BwuhiHBTUHxQYFAIUDBRaFAAAHBbA_-33xWgAAA==',  // Join ride on Strava (ride page)
-      page: 'tcd-ride.html',       // ride page (the card's Details button); route = tcd-ride.gpx
-    },
-    // theme: 'purple' | 'orange' (default green)
-    // { name: 'Recovery Ride', date: '2026-12-02', time: '06:00', distance: '40 km', place: 'Meydan',
-    //   track: 'meydan', pace: '28–30 km/h avg', join: 'https://chat.whatsapp.com/…', location: 'https://maps.app.goo.gl/…' },
-  ],
+  // Group rides were REMOVED from the website (owner asked, 8 Dec 2026). Restore from git (before commit 'Remove group rides')
+  rides: [],
 };
