@@ -10,6 +10,7 @@ The owner runs two more Claude chats that write for this site: **TCD Stories** (
 1. Research the story (current, checked facts, 2+ sources when possible).
 2. Write it in our OWN words (never copy sentences or paragraphs; at most one short quote under 15 words), friendly, for Dubai riders, with a 'For Dubai riders' angle when it fits. 250–450 words.
 3. Add it at the TOP of `news` in site-data.js: slug (kebab-case, unique), tag `UAE` / `World` / `Tech`, date (YYYY-MM-DD, Dubai), title ≤ ~55 chars, one-sentence summary, body, sources. It shows automatically in the homepage NEWS card and on news.html.
+3b. Optional `image: { src, alt, caption }` (owner asked for illustrations, 10 Dec 2026): shown under the lead on news.html and as a thumbnail in the news list (not in the homepage ticker). Use OUR OWN illustration saved in `img/news/<slug>.svg|png` (velodrome style: wood background, navy/sage/red, UCI stripe, 'Illustration by TheCyclistDubai · not an official photo'); never copy brand/press photos; caption points readers to the sources for real photos.
 4. Keep the newest ~10 articles in the homepage card (older ones stay on news.html).
 5. Test (node --check site-data.js, open news.html?a=<slug> at 390px and desktop), commit with the session trailer, push to main, confirm the Pages deploy, and give the owner an Instagram caption (≤ 2,200 chars, link 'thecyclistdubai.com/news.html?a=<slug>').
 
