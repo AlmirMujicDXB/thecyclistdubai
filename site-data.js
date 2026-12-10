@@ -45,8 +45,15 @@ window.SITE = {
     // { name: 'Brand', what: 'what they sell', url: 'https://…', code: 'CODE', discount: '10% OFF' },  // discount optional; kind: 'referral code' optional
   ],
 
+  /* NEWS TICKER (homepage, under the conditions card). One line each; newest first.
+     tag: short label, bold: highlighted words, text: the rest, link: source article. */
+  news: [
+    { tag: 'UAE', bold: 'Pogačar', text: 'set to open his 2027 season at the UAE Tour (15–21 Feb), says team boss Mauro Gianetti', link: 'https://www.cyclingnews.com/pro-cycling/teams-riders/tadej-pogacars-season-debut-should-be-uae-tour-confirms-mauro-gianetti/' },
+    { tag: 'UAE', bold: 'Al Salam Cycling Championship', text: '11th edition: 5 races from 27 Dec 2026 to 14 Mar 2027, AED 3.69M in prizes', link: 'https://www.wam.ae/en/article/c2ott1o-salam-cycling-championship%E2%80%99s-11th-edition-feature' },
+  ],
+
   /* ---------- EVENTS ----------
-     Shown under the map, soonest first. The homepage shows ONE at a time (left-to-right slider, 7 s, loops; a single event stays still). theme: 'yellow' (L'Étape) or 'lime' (Spinneys green) for a coloured card (default blue). Leave out time if not announced (shows 'time TBC').
+     Shown ABOVE the header, soonest first. The homepage shows ONE at a time (left-to-right slider, 7 s, loops; a single event stays still). theme: 'yellow' (L'Étape) or 'lime' (Spinneys green) for a coloured card (default blue). Leave out time if not announced (shows 'time TBC').
      code + discount: discount code shown on the card and in shares.
      Every upcoming event (link + code) is added to every group ride share automatically. */
   events: [
