@@ -149,23 +149,29 @@ header .tag{grid-column:1;grid-row:2;display:flex;align-items:center;gap:10px;fo
 .grid>#cond{grid-column:1;grid-row:2}
 .grid>#news{grid-column:1;grid-row:3}
 .evts.evtop{margin:0 0 12px}
-/* news ticker: half an event card high (35px desktop / 63px phone), scrolls right→left */
+/* NEWS card: 1.5x an event card (105px desktop / 189px phone); mini article cards slide right→left in a loop; each opens news.html?a=<slug> */
 .news:empty{display:none}
-.news{position:relative;display:flex;align-items:center;gap:10px;height:35px;box-sizing:border-box;padding:0 6px 0 6px;border-radius:12px;background:#fff;border:1px solid #e8dcc4;box-shadow:0 1px 3px #8a5a1f14;overflow:hidden}
+.news{position:relative;display:flex;align-items:stretch;gap:10px;height:105px;box-sizing:border-box;padding:9px 8px 8px;border-radius:16px;background:linear-gradient(110deg,#fdf9f2,#f8eedd 60%,#f2e2c6);border:1px solid #ead9bb;box-shadow:0 6px 18px #8a5a1f14;overflow:hidden}
 .news::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#0072c6 0 20%,#e11d48 20% 40%,#13233f 40% 60%,#facc15 60% 80%,#009646 80%)}
-.news .nw-l{flex:none;display:inline-flex;align-items:center;gap:6px;height:23px;padding:0 10px;border-radius:8px;background:linear-gradient(110deg,#4f7a64,#6b9a80);color:#fff;font:800 11px/1 var(--font,inherit);letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
+.news .nw-h{flex:none;width:92px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:2px 0 0 4px}
+.news .nw-l{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:8px;background:linear-gradient(110deg,#4f7a64,#6b9a80);color:#fff;font-weight:800;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
 .news .nw-l i{width:7px;height:7px;border-radius:50%;background:#e11d48;box-shadow:0 0 0 2px #ffffff80;animation:nwp 1.6s ease-in-out infinite}
 @keyframes nwp{50%{opacity:.35}}
-.news .nw-v{position:relative;flex:1;min-width:0;height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-.news .nw-t{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;white-space:nowrap;padding-top:2px;animation:nwrun var(--nw-d,40s) linear infinite;will-change:transform}
+.news .nw-all{font-size:12px;font-weight:800;color:#3f6b55;text-decoration:none;white-space:nowrap}
+.news .nw-all:hover{text-decoration:underline}
+.news .nw-v{position:relative;flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.news .nw-t{position:absolute;left:0;top:0;bottom:0;display:flex;gap:10px;animation:nwrun var(--nw-d,40s) linear infinite;will-change:transform}
+.news .nw-t>span{display:flex;gap:10px}
 .news:hover .nw-t,.news:focus-within .nw-t{animation-play-state:paused}
-@keyframes nwrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.news .nw-i{display:inline-flex;align-items:center;gap:7px;padding:0 22px 0 0;color:#13233f;text-decoration:none;font-size:13px;font-weight:600}
-.news .nw-i b{font-weight:800}
-.news .nw-i .nw-tag{font-size:10px;font-weight:800;letter-spacing:.8px;color:#3f6b55;background:#e3ede6;border-radius:6px;padding:3px 6px}
-.news .nw-i .nw-go{color:#e11d48;font-weight:800}
-.news .nw-i:hover span.nw-tx{text-decoration:underline;text-decoration-color:#6b9a80}
-.news .nw-i::after{content:"";width:5px;height:5px;border-radius:50%;background:#dcc49a;margin-left:22px}
+@keyframes nwrun{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+.news .nw-i{flex:none;width:470px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid #ead9bb;color:#13233f;text-decoration:none;transition:border-color .15s,transform .15s}
+.news .nw-i:hover{border-color:#6b9a80;transform:translateY(-1px)}
+.news .nw-m{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;color:#64748b}
+.news .nw-tag{font-size:10px;font-weight:800;letter-spacing:.8px;color:#3f6b55;background:#e3ede6;border-radius:6px;padding:2px 6px}
+.news .nw-tag.world{color:#1e3a8a;background:#e0e7ff}.news .nw-tag.tech{color:#9a3412;background:#ffedd5}
+.news .nw-ti{font-size:14px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news .nw-su{font-size:12px;line-height:1.3;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news .nw-rd{margin-left:auto;color:#e11d48;font-size:12px;font-weight:800}
 @media (prefers-reduced-motion:reduce){.news .nw-t{animation:none;position:static}.news .nw-v{overflow-x:auto;-webkit-mask:none;mask:none}}
 .evts{display:flex;flex-direction:column;gap:8px}
 .evts h3{margin:4px 0 2px}
@@ -592,10 +598,12 @@ footer{margin-top:16px;padding:14px 0 2px;border-top:1px solid var(--th-line);co
   .grid{grid-template-columns:1fr}
   .grid>.mapcard,.grid>#evts,.grid>#cond{grid-column:1;grid-row:auto}
   #cond.cx{height:126px;border-radius:14px}
-  .news{height:63px;flex-direction:column;align-items:stretch;gap:4px;padding:8px 8px 4px;border-radius:12px}
-  .news .nw-l{align-self:flex-start;height:20px;font-size:10px;margin-top:0}
+  .news{height:189px;flex-direction:column;gap:7px;padding:10px 8px 8px;border-radius:14px}
+  .news .nw-h{width:auto;flex-direction:row;align-items:center;padding:0 2px}
   .news .nw-v{flex:1}
-  .news .nw-t{padding-top:0}
+  .news .nw-i{width:270px;padding:9px 11px;gap:4px}
+  .news .nw-ti{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .news .nw-su{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
   .cx-view{right:0;bottom:24px}
   .cx-nav{left:0;width:auto;top:auto;bottom:0;height:26px;border-left:0;border-top:1px solid var(--line);flex-direction:row;justify-content:space-between;align-items:center;padding:0 12px}
   .cx-when .val{font-size:11.5px}.cx-when .live{font-size:10px}
@@ -901,6 +909,7 @@ footer{margin-top:16px;padding:14px 0 2px;border-top:1px solid var(--th-line);co
     </div>
     <div class="ft-g" role="group" aria-labelledby="ft-more">
       <span class="ft-l" id="ft-more">More</span>
+      <a href="news.html">Cycling News</a>
       <a href="etiquette.html">Group Ride Etiquette</a>
       <a href="quiz.html">Group Ride Etiquette Quiz</a>
       <a href="disclaimer.html">Disclaimer &amp; data sources</a>
@@ -1734,14 +1743,15 @@ function carInit(id){const c=CAR[id],box=$(id);c.init=true;
   carTimer(id,true)}
 function rentUrl(){try{return (SITE.links||{}).bikeRental||'https://wolfis.ae/pages/rental-bikes'}catch(e){return 'https://wolfis.ae/pages/rental-bikes'}}
 function renderRent(){const a=$('rentBtn');if(a)a.href=rentUrl();const l=$('rentLogo'),u=(SITE.links||{}).bikeRentalLogo;if(l&&u&&l.getAttribute('src')!==u)l.src=u}
-// news ticker: one line of headlines from site-data.js → news, looped (track doubled, CSS slides -50%)
-function renderNews(){const box=$('news');if(!box)return;const ns=(SITE.news||[]).filter(n=>n&&n.text);
+// NEWS card: own articles from site-data.js → news (slug, tag, date, title, summary, body, sources); mini cards loop right→left, each opens news.html?a=slug
+function renderNews(){const box=$('news');if(!box)return;const ns=(SITE.news||[]).filter(n=>n&&n.slug&&n.title);
   if(!ns.length){box.innerHTML='';return}
-  const one=ns.map(n=>`<a class="nw-i" href="${esc(n.link||'#')}" target="_blank" rel="noopener"><span class="nw-tag">${esc(n.tag||'NEWS')}</span><span class="nw-tx">${n.bold?'<b>'+esc(n.bold)+'</b> ':''}${esc(n.text)}</span><span class="nw-go">↗</span></a>`).join('');
-  const key=JSON.stringify(ns);if(box.dataset.k===key)return;box.dataset.k=key;
-  box.innerHTML=`<span class="nw-l"><i></i>News</span><div class="nw-v"><div class="nw-t">${one}<span aria-hidden="true" style="display:contents">${one}</span></div></div>`;
-  const t=box.querySelector('.nw-t');requestAnimationFrame(()=>{const w=t.scrollWidth/2;t.style.setProperty('--nw-d',Math.max(18,w/55)+'s')});
-  t.querySelectorAll('[aria-hidden] a').forEach(a=>a.tabIndex=-1)}
+  const key=JSON.stringify(ns.map(n=>[n.slug,n.title,n.summary]));if(box.dataset.k===key)return;box.dataset.k=key;
+  const dt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}catch(e){return ''}};
+  const one=ns.map(n=>`<a class="nw-i" href="news.html?a=${encodeURIComponent(n.slug)}"><span class="nw-m"><span class="nw-tag ${esc((n.tag||'').toLowerCase())}">${esc(n.tag||'NEWS')}</span>${esc(dt(n.date))}<b class="nw-rd">Read ›</b></span><span class="nw-ti">${esc(n.title)}</span><span class="nw-su">${esc(n.summary||'')}</span></a>`).join('');
+  box.innerHTML=`<div class="nw-h"><span class="nw-l"><i></i>News</span><a class="nw-all" href="news.html">All news ›</a></div><div class="nw-v"><div class="nw-t"><span>${one}</span><span aria-hidden="true">${one}</span></div></div>`;
+  box.querySelectorAll('[aria-hidden] a').forEach(a=>a.tabIndex=-1);
+  const t=box.querySelector('.nw-t');requestAnimationFrame(()=>{const w=t.scrollWidth/2;t.style.setProperty('--nw-d',Math.max(20,w/40)+'s')})}
 function renderData(){renderEvents();renderNews();if($('rides'))renderRides();renderRent()}  // group rides removed from the page (owner, 8 Dec 2026)
 renderData();setInterval(renderData,60e3);refreshGoing();setInterval(refreshGoing,20e3);
 

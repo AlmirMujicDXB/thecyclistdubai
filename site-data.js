@@ -45,11 +45,60 @@ window.SITE = {
     // { name: 'Brand', what: 'what they sell', url: 'https://…', code: 'CODE', discount: '10% OFF' },  // discount optional; kind: 'referral code' optional
   ],
 
-  /* NEWS TICKER (homepage, under the conditions card). One line each; newest first.
-     tag: short label, bold: highlighted words, text: the rest, link: source article. */
+  /* ---------- NEWS (homepage NEWS card + news.html) ----------
+     Our OWN articles, written in our own words from the facts (never copied text).
+     Newest first. slug = page id (news.html?a=slug), tag = 'UAE' | 'World' | 'Tech',
+     body = paragraphs ('- ' = bullet, '## ' = sub-heading), sources = credited at the bottom. */
   news: [
-    { tag: 'UAE', bold: 'Pogačar', text: 'set to open his 2027 season at the UAE Tour (15–21 Feb), says team boss Mauro Gianetti', link: 'https://www.cyclingnews.com/pro-cycling/teams-riders/tadej-pogacars-season-debut-should-be-uae-tour-confirms-mauro-gianetti/' },
-    { tag: 'UAE', bold: 'Al Salam Cycling Championship', text: '11th edition: 5 races from 27 Dec 2026 to 14 Mar 2027, AED 3.69M in prizes', link: 'https://www.wam.ae/en/article/c2ott1o-salam-cycling-championship%E2%80%99s-11th-edition-feature' },
+    {
+      slug: 'pogacar-uae-tour-2027',
+      tag: 'UAE', date: '2026-12-10',
+      title: 'Pogačar to start 2027 on home roads at the UAE Tour',
+      summary: 'Fully recovered from his Vuelta crash, the world No. 1 is set to open his season in the Emirates in February.',
+      body: [
+        'Tadej Pogačar is expected to pin on his first race number of 2027 right here in the Emirates. UAE Team Emirates-XRG team boss Mauro Gianetti has said the Slovenian\'s season should begin at the UAE Tour, the team\'s home race, in February.',
+        'It is good news after a tough end to 2026. Pogačar\'s season stopped early after a heavy crash at the Vuelta a España in August. According to Gianetti, he has now recovered completely from those injuries, is back to full training and is keen to race again.',
+        '## What comes after the UAE?',
+        'The rest of his calendar is still open. The team plans to fix the programme at its December training camp. The big targets are no secret: a record sixth Tour de France title (the 2027 Tour starts in Edinburgh on 2 July), the World Championships in Haute-Savoie, and possibly unfinished business at the Vuelta.',
+        'Starting in the UAE would be a change from 2026, when he skipped the race and opened his season in Italy at Strade Bianche. He already has three UAE Tour titles to his name.',
+        '## Dates for your calendar',
+        '- UAE Tour Women: 3 to 6 February 2027 (5th edition)',
+        '- UAE Tour Men: 15 to 21 February 2027 (9th edition)',
+        'Both races are organised by the Abu Dhabi Sports Council with AD Ports Group as presenting partner. The 2027 routes have not been announced yet. In recent years the men\'s race has been decided on the climb to Jebel Hafeet near Al Ain, about 11 km of steady climbing that many local riders know well.',
+        '## For Dubai riders',
+        'When the stages are announced we will post where to watch and which roads close on race days. Until then: if you want to feel what the pros will face, February mornings are the perfect time to try Jebel Hafeet yourself. Start early, take plenty of water and wear lights.',
+      ],
+      sources: [
+        { name: 'Cyclingnews: Pogačar\'s season debut "should be UAE Tour"', url: 'https://www.cyclingnews.com/pro-cycling/teams-riders/tadej-pogacars-season-debut-should-be-uae-tour-confirms-mauro-gianetti/' },
+        { name: 'Velo: Pogačar 100% recovered from Vuelta crash', url: 'https://velo.outsideonline.com/road/road-racing/tadej-pogacar-100-percent-recovered-vuelta-crash-2027/' },
+        { name: 'Abu Dhabi Media Office: UAE Tour Men and Women 2027 dates', url: 'https://www.mediaoffice.abudhabi/en/sport/organised-by-abu-dhabi-sports-council-and-empowered-by-ad-ports-group-uae-tour-men-and-uae-tour-women-2027-to-take-place-in-february/' },
+      ],
+    },
+    {
+      slug: 'al-salam-cycling-championship-2026-27',
+      tag: 'UAE', date: '2026-12-10',
+      title: 'Al Salam Championship returns: 5 races, AED 3.7M in prizes',
+      summary: 'The 11th edition of Dubai\'s huge amateur series runs from 27 December to 14 March. Here are all the races.',
+      body: [
+        'Dubai\'s biggest amateur racing series is back. The 11th edition of the Al Salam Cycling Championship runs from 27 December 2026 to 14 March 2027, with five races for men and women and close to AED 3.7 million (AED 3.695M) in total prize money.',
+        'The championship is held under the patronage of His Highness Sheikh Mohammed bin Rashid Al Maktoum and organised by the Private Office of the Ruler of Dubai. It is promoted as the largest event of its kind in the world for amateur cyclists, and around 1,900 riders are expected this season across categories for amateurs, professionals, clubs and national teams. The organising committee approved this year\'s race routes on 1 December.',
+        '## The five races',
+        '- 27 December 2026: Emirati Men\'s Amateur Race. The season opener, with more than 250 riders expected and AED 1 million in prizes.',
+        '- Ruler of Dubai\'s Court Men\'s Elite Race: the series\' showpiece race for the strongest riders.',
+        '- 24 January 2027: Women\'s Race, for amateur and professional riders from around the world. Over 200 riders and AED 460,000 in prizes.',
+        '- 31 January 2027: Open Desert Race, in four categories (men\'s and women\'s, amateur and professional), with about 500 riders and AED 535,000 in prizes.',
+        '- 14 March 2027: Arqoub Al Sadeera Race, the grand finale, open to amateur and professional men and women.',
+        '## Why it matters for local riders',
+        'Few amateur events anywhere offer this kind of prize money, and the series keeps growing every year. Last season several races finished at the Al Marmoom Conservation Reserve in Saih Al Salam, right next to the Al Qudra cycle track, so expect busy roads and possible closures in that area on race days.',
+        'If you are thinking of racing, follow the official championship channels for registration and category rules, and start building your endurance now: the desert races in particular reward riders who are used to long, windy efforts on Al Qudra.',
+      ],
+      sources: [
+        { name: 'WAM: Al Salam Cycling Championship 11th edition to feature 5 races', url: 'https://www.wam.ae/en/article/c2ott1o-salam-cycling-championship%E2%80%99s-11th-edition-feature' },
+        { name: 'Emirates 24|7: AED 3.7 million prize pool and five races', url: 'https://www.emirates247.com/sports/al-salam-cycling-championship-returns-with-aed37-million-prize-pool-and-five-races/6616' },
+        { name: 'Hi Dubai: 11th edition with AED 3.695 million in prizes', url: 'https://focus.hidubai.com/al-salam-cycling-championship-launches-11th-edition-with-aed3-695-million-in-prizes/' },
+        { name: 'Gulf Today: Race routes approved', url: 'https://gulftoday.ae/sport/2026/12/02/race-routes-for-11th-al-salam-cycling-championship-approved' },
+      ],
+    },
   ],
 
   /* ---------- EVENTS ----------
