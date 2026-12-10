@@ -48,8 +48,41 @@ window.SITE = {
   /* ---------- NEWS (homepage NEWS card + news.html) ----------
      Our OWN articles, written in our own words from the facts (never copied text).
      Newest first. slug = page id (news.html?a=slug), tag = 'UAE' | 'World' | 'Tech',
-     body = paragraphs ('- ' = bullet, '## ' = sub-heading), sources = credited at the bottom. */
+     body = paragraphs ('- ' = bullet, '## ' = sub-heading), sources = credited at the bottom.
+     image (optional) = { src, alt, caption }: shown under the lead on news.html and as a thumbnail in the list.
+     Use our OWN illustrations (img/news/), never copied brand/press photos. */
   news: [
+    {
+      slug: 'lauf-bc-r-aero-road-bike',
+      tag: 'Tech', date: '2026-12-10',
+      title: 'Lauf BC-R: an aero bike with 40 mm tyres',
+      summary: 'The Icelandic fork specialist built its first aero road bike, and claims it beats the Cervélo S5 in the wind tunnel.',
+      image: {
+        src: 'img/news/lauf-bc-r.svg',
+        alt: 'Illustration of an aero road bike with a wide dual-crown fork, 40 mm tyres and an adjustable cockpit',
+        caption: 'Our illustration of the BC-R idea, not an official photo. See the real bike in the sources below.',
+      },
+      body: [
+        'Lauf is the Icelandic brand most riders know for its leaf-spring gravel forks. On 3 December it showed something nobody expected: its first aero road bike, the BC-R. The name stands for Boundary Condition – Road, a nod to aerodynamics, and the bike has been in development for about two years.',
+        '## What makes it different',
+        '- A wide-stance, dual-crown fork. The legs sit far from the tyre, an idea seen on the Hope-Lotus track bike and, more recently, on Factor\'s One road bike and Canyon\'s Speedmax TT bike.',
+        '- Room for 40 mm tyres. That is gravel-bike territory, and much more than most aero race bikes allow.',
+        '- A cockpit held on by four bolts straight onto the fork crown. Reach can move from -25 mm to +25 mm, and stack can change across 50 mm with shims.',
+        '- Easy-to-reach headset bearings and partly external brake hoses, so home mechanics should have an easier time than on most aero bikes.',
+        '## The speed claim',
+        'Lauf says the BC-R is 8% faster than a Cervélo S5, one of the fastest race bikes around. Read the small print: the test was done on the bike alone, without a rider, and the biggest gap is just over 9 watts. Head-on, the two bikes are close. The BC-R pulls ahead when the wind comes from the side.',
+        'Price, weights and full builds have not been announced yet. Production is planned for 2027.',
+        '## For Dubai riders',
+        'Two things make this interesting here. First, Al Qudra is open desert and the wind is rarely straight on your nose, so a bike that is strongest in crosswinds suits our conditions on paper. Second, 40 mm tyres would soak up the rough patches, sand and expansion joints on our tracks far better than the 28 mm tyres many aero bikes are limited to.',
+        'The open question is handling: a wide fork could feel different in strong gusts on the Al Qudra loop. We will wait for real ride reviews before getting too excited. Would you ride 40 mm tyres on a race bike? Tell us on Instagram.',
+      ],
+      sources: [
+        { name: 'road.cc: Lauf\'s radical new BC-R road bike is 8% faster than the Cervélo S5', url: 'https://road.cc/tech-news/laufs-radical-new-bc-r-road-bike-is-8-faster-than-the-cervelo-s5-with-clearance-for-40mm-tyres' },
+        { name: 'Cyclingnews: Lauf enters the aero scene with a surprise race bike', url: 'https://www.cyclingnews.com/bikes/road/lauf-enters-the-aero-scene-with-a-surprise-race-bike-cervelo-s5-beating-wind-tunnel-results-40mm-tyre-clearance-and-external-brake-hose-routing/' },
+        { name: 'BikeRadar: New Lauf BC-R is "fastest in the world"', url: 'https://www.bikeradar.com/news/2027-lauf-bcr' },
+        { name: 'Escape Collective: What the fork? Lauf unveils its BC-R aero road bike', url: 'https://escapecollective.com/lauf-unveils-bc-r-aero-road-bike/' },
+      ],
+    },
     {
       slug: 'pogacar-uae-tour-2027',
       tag: 'UAE', date: '2026-12-10',

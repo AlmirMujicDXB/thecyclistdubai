@@ -60,7 +60,12 @@ article ul{padding-left:20px}
 .card b{display:block;font-size:16px;margin:4px 0 2px}
 .card span.s{font-size:13px;color:#475569}
 .empty{color:#64748b}
-@media (max-width:600px){article{padding:18px 16px 14px}article h1{font-size:22px}}
+figure.hero{margin:0 -22px 18px;background:#faf6ee;border-top:1px solid #ead9bb;border-bottom:1px solid #ead9bb}
+figure.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+figure.hero figcaption{font-size:12px;color:#64748b;padding:6px 22px 8px}
+.card.wimg{display:grid;grid-template-columns:1fr 132px;gap:12px;align-items:center}
+.card.wimg img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid #ead9bb;background:#faf6ee}
+@media (max-width:600px){article{padding:18px 16px 14px}article h1{font-size:22px}figure.hero{margin:0 -16px 16px}figure.hero figcaption{padding:6px 16px 8px}.card.wimg{grid-template-columns:1fr 96px}.card.wimg img{width:96px}}
 </style>
 </head>
 <body>
@@ -75,7 +80,9 @@ const NS=((window.SITE||{}).news||[]).filter(n=>n&&n.slug&&n.title);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}catch(e){return d||''}};
 const tag=n=>`<span class="tag ${esc((n.tag||'').toLowerCase())}">${esc(n.tag||'News')}</span>`;
-const card=n=>`<a class="card" href="news.html?a=${encodeURIComponent(n.slug)}"><span class="kick">${tag(n)} ${esc(dt(n.date))}</span><b>${esc(n.title)}</b><span class="s">${esc(n.summary||'')}</span></a>`;
+const card=n=>{const im=n.image&&n.image.src;const t=`<span class="kick">${tag(n)} ${esc(dt(n.date))}</span><b>${esc(n.title)}</b><span class="s">${esc(n.summary||'')}</span>`;
+  return `<a class="card${im?' wimg':''}" href="news.html?a=${encodeURIComponent(n.slug)}">${im?`<span>${t}</span><img src="${esc(n.image.src)}" alt="" loading="lazy">`:t}</a>`};
+const hero=n=>n.image&&n.image.src?`<figure class="hero"><img src="${esc(n.image.src)}" alt="${esc(n.image.alt||'')}">${n.image.caption?`<figcaption>${esc(n.image.caption)}</figcaption>`:''}</figure>`:'';
 function body(lines){let h='',ul=false;for(const l of lines||[]){
   if(l.startsWith('- ')){if(!ul){h+='<ul>';ul=true}h+='<li>'+esc(l.slice(2))+'</li>';continue}
   if(ul){h+='</ul>';ul=false}
@@ -86,7 +93,7 @@ if(n){
   document.title=n.title+' · TheCyclistDubai';
   const url=location.origin+location.pathname+'?a='+encodeURIComponent(n.slug);
   const msg=`📰 *${n.title}*\n${n.summary||''}\n\n👉 ${url}`;
-  M.innerHTML=`<article><div class="kick">${tag(n)} ${esc(dt(n.date))} · TheCyclistDubai</div><h1>${esc(n.title)}</h1><p class="lead">${esc(n.summary||'')}</p>${body(n.body)}
+  M.innerHTML=`<article><div class="kick">${tag(n)} ${esc(dt(n.date))} · TheCyclistDubai</div><h1>${esc(n.title)}</h1><p class="lead">${esc(n.summary||'')}</p>${hero(n)}${body(n.body)}
     <div class="acts"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" id="cp">Copy link</button></div>
     ${(n.sources||[]).length?`<div class="src"><h3>Sources</h3><ul>${n.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.name)}</a></li>`).join('')}</ul><p>Written by TheCyclistDubai in our own words, based on the reports above.</p></div>`:''}
   </article>`;

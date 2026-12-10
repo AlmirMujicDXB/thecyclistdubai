@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Sora, system-ui, sans-serif">
+  <title>Illustration: an aero road bike with a wide-stance dual-crown fork and 40 mm tyres</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf9f2"/><stop offset=".6" stop-color="#f8eedd"/><stop offset="1" stop-color="#f2e2c6"/>
+    </linearGradient>
+    <pattern id="boards" width="1200" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-3)">
+      <rect width="1200" height="1" fill="#a8702d" fill-opacity=".07"/>
+    </pattern>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#13233f"/><stop offset="1" stop-color="#2b4066"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f6b55"/><stop offset="1" stop-color="#6b9a80"/>
+    </linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#boards)"/>
+  <!-- velodrome banking lines -->
+  <path d="M0 640 C420 640 820 600 1200 470" fill="none" stroke="#e11d48" stroke-opacity=".45" stroke-width="4"/>
+  <path d="M0 610 C430 610 830 560 1200 420" fill="none" stroke="#6b9a80" stroke-opacity=".45" stroke-width="4"/>
+  <path d="M0 662 C420 662 820 630 1200 510" fill="none" stroke="#13233f" stroke-opacity=".18" stroke-width="2"/>
+  <!-- UCI rainbow stripe -->
+  <g transform="translate(0 667)">
+    <rect width="240" height="8" fill="#0072ce"/><rect x="240" width="240" height="8" fill="#e4002b"/>
+    <rect x="480" width="240" height="8" fill="#1b2a44"/><rect x="720" width="240" height="8" fill="#ffd100"/>
+    <rect x="960" width="240" height="8" fill="#009a44"/>
+  </g>
+
+  <!-- wind lines (yaw) -->
+  <g stroke="#13233f" stroke-opacity=".25" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M30 210 h120"/><path d="M60 250 h160"/><path d="M20 290 h110"/><path d="M50 330 h140"/>
+  </g>
+  <g fill="#13233f" fill-opacity=".55" font-size="15" font-weight="700" letter-spacing="1.5">
+    <text x="30" y="190">WIND · ANY ANGLE</text>
+  </g>
+
+  <!-- ===== SIDE VIEW BIKE ===== -->
+  <g transform="translate(40 120) scale(0.8)">
+    <!-- rear wheel -->
+    <circle cx="250" cy="430" r="150" fill="none" stroke="#13233f" stroke-width="22"/>
+    <circle cx="250" cy="430" r="131" fill="none" stroke="url(#rim)" stroke-width="40"/>
+    <circle cx="250" cy="430" r="104" fill="#fdf9f2" fill-opacity=".9"/>
+    <g stroke="#13233f" stroke-opacity=".5" stroke-width="2">
+      <path d="M250 330V530M150 430H350M180 360L320 500M320 360L180 500"/>
+    </g>
+    <circle cx="250" cy="430" r="14" fill="#13233f"/>
+    <!-- front wheel -->
+    <circle cx="760" cy="430" r="150" fill="none" stroke="#13233f" stroke-width="22"/>
+    <circle cx="760" cy="430" r="131" fill="none" stroke="url(#rim)" stroke-width="40"/>
+    <circle cx="760" cy="430" r="104" fill="#fdf9f2" fill-opacity=".9"/>
+    <g stroke="#13233f" stroke-opacity=".5" stroke-width="2">
+      <path d="M760 330V530M660 430H860M690 360L830 500M830 360L690 500"/>
+    </g>
+    <circle cx="760" cy="430" r="14" fill="#13233f"/>
+
+    <!-- chainring + crank -->
+    <circle cx="450" cy="430" r="46" fill="none" stroke="#13233f" stroke-width="8"/>
+    <circle cx="450" cy="430" r="10" fill="#13233f"/>
+    <path d="M450 430 L410 495" stroke="#13233f" stroke-width="12" stroke-linecap="round"/>
+    <path d="M250 430 L450 476" stroke="#13233f" stroke-opacity=".5" stroke-width="4"/>
+
+    <!-- frame: slim tubes -->
+    <g fill="none" stroke="url(#frame)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- chainstay -->
+      <path d="M250 430 L450 430" stroke-width="18"/>
+      <!-- seatstays dropped -->
+      <path d="M250 430 L420 298" stroke-width="14"/>
+      <!-- seat tube (slim, curved around wheel) -->
+      <path d="M450 430 C430 360 410 300 400 200" stroke-width="22"/>
+      <!-- top tube -->
+      <path d="M400 210 L650 190" stroke-width="20"/>
+      <!-- down tube (slim) -->
+      <path d="M450 430 L652 222" stroke-width="26"/>
+      <!-- seatpost -->
+      <path d="M400 200 L386 130" stroke-width="16"/>
+    </g>
+    <!-- saddle -->
+    <path d="M330 122 Q385 108 440 124 L436 132 Q386 124 334 132 Z" fill="#13233f"/>
+
+    <!-- head tube / fork crown block -->
+    <path d="M640 180 L676 176 L690 250 L652 254 Z" fill="#13233f"/>
+    <!-- deep fork blade -->
+    <path d="M660 250 L690 248 L772 430 L748 434 Z" fill="url(#frame)"/>
+    <!-- cockpit mounted on crown -->
+    <path d="M668 178 L700 120 L790 112" fill="none" stroke="#13233f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M790 112 C830 110 840 150 820 180 C808 196 790 196 784 186" fill="none" stroke="#13233f" stroke-width="12" stroke-linecap="round"/>
+    <!-- four bolts on cockpit -->
+    <g fill="#e11d48">
+      <circle cx="680" cy="168" r="5"/><circle cx="692" cy="146" r="5"/><circle cx="702" cy="128" r="5"/><circle cx="714" cy="120" r="5"/>
+    </g>
+
+    <!-- reach / stack adjust arrows -->
+    <path d="M720 82 H850" stroke="#e11d48" stroke-width="4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <text x="785" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#13233f">REACH ±25 mm</text>
+    <path d="M880 92 V176" stroke="#e11d48" stroke-width="4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <text x="896" y="140" font-size="17" font-weight="800" fill="#13233f">STACK 50 mm</text>
+  </g>
+
+  <!-- ===== FRONT VIEW INSET: wide-stance fork ===== -->
+  <g transform="translate(1030 175)">
+    <rect x="-150" y="-30" width="300" height="440" rx="22" fill="#fff" fill-opacity=".85" stroke="#dcc49a" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="1.6" fill="#3f6b55">FRONT VIEW</text>
+    <!-- bar -->
+    <path d="M-110 50 H110" stroke="#13233f" stroke-width="12" stroke-linecap="round"/>
+    <!-- crown -->
+    <path d="M-80 70 H80 L70 100 H-70 Z" fill="#13233f"/>
+    <!-- wide legs -->
+    <path d="M-80 92 L-66 92 L-52 330 L-64 330 Z" fill="url(#frame)"/>
+    <path d="M80 92 L66 92 L52 330 L64 330 Z" fill="url(#frame)"/>
+    <!-- tyre (wide) -->
+    <rect x="-20" y="150" width="40" height="230" rx="20" fill="#13233f"/>
+    <rect x="-12" y="160" width="24" height="210" rx="12" fill="#6b9a80" fill-opacity=".5"/>
+    <!-- axle -->
+    <path d="M-64 300 H64" stroke="#13233f" stroke-width="6"/>
+    <!-- air gap arrows -->
+    <path d="M-48 230 H-26" stroke="#e11d48" stroke-width="3" marker-end="url(#ah)"/>
+    <path d="M48 230 H26" stroke="#e11d48" stroke-width="3" marker-end="url(#ah)"/>
+    <text x="0" y="395" text-anchor="middle" font-size="16" font-weight="800" fill="#13233f">40 mm TYRES</text>
+  </g>
+
+  <!-- title -->
+  <text x="60" y="70" font-size="40" font-weight="800" font-style="italic" fill="#13233f" letter-spacing="-1">Lauf BC-R</text>
+  <text x="60" y="102" font-size="19" font-weight="600" fill="#3f6b55">Aero road bike · dual-crown fork · 2027</text>
+  <text x="60" y="645" font-size="14" font-weight="600" fill="#13233f" fill-opacity=".55">Illustration by TheCyclist<tspan fill="#3f6b55">Dubai</tspan> · not an official photo</text>
+</svg>
